@@ -160,10 +160,17 @@
     font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.3rem; line-height: 1.4;
   }
 
-  /* Cardápio */
+  /* Cardápio: três bolos, três colunas no computador/tablet e uma coluna no celular */
   .grade {
     display: grid; gap: 2.2rem 1.6rem; margin-top: 2.4rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: 1fr;
+    max-width: 380px; margin-inline: auto;
+  }
+  @media (min-width: 720px) {
+    .grade {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      max-width: none;
+    }
   }
   .bolo { display: flex; flex-direction: column; min-width: 0; }
 
@@ -272,7 +279,7 @@
     <!--
       COMO TROCAR AS FOTOS
       1) Crie uma pasta chamada "fotos" ao lado deste arquivo.
-      2) Salve cada foto lá (ex.: bolo1.jpg, bolo2.jpg...).
+      2) Salve cada foto lá (ex.: bolo1.jpg, bolo2.jpg, bolo3.jpg).
       3) Em cada bolo abaixo, o src já aponta para fotos/boloN.jpg. Só use o mesmo nome.
       Para trocar o nome do arquivo, edite o src="..." da tag <img>.
       Para editar nome ou descrição, altere os textos dentro de <h3> e <p>.
@@ -280,82 +287,32 @@
     <div class="grade">
 
       <article class="bolo">
-        <div class="foto"><img src="fotos/bolo1.jpg" alt="Panetone Trufado" loading="lazy" onerror="this.remove()"></div>
+        <div class="foto"><img src="torta banofe.jpeg" alt="Panetone Trufado" loading="lazy" onerror="this.remove()"></div>
         <div class="info">
-          <span class="tag">Chocolate</span>
-          <h3>Panetone Trufado</h3>
-          <p>Massa macia e aromática de panetone, recheada com trufa cremosa de chocolate e finalizada com acabamento dourado. Perfeito para a mesa da ceia.</p>
+          <span class="tag">banoffe</span>
+          <h3>banoffe </h3>
+          <p>Uma deliciosa combinação de banana fresca, doce de leite cremoso e chantilly, finalizada com raspas de chocolate e um toque de canela. Uma sobremesa irresistível, com camadas de sabores e texturas que derretem na boca.</p>
           <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20Natal%20e%20quero%20encomendar%3A%20Panetone%20Trufado" target="_blank" rel="noopener">Encomendar →</a>
         </div>
       </article>
 
       <article class="bolo">
-        <div class="foto"><img src="fotos/bolo2.jpg" alt="Bolo Árvore de Natal" loading="lazy" onerror="this.remove()"></div>
+        <div class="foto"><img src="torta_chescake.jpeg" alt="Bolo Árvore de Natal" loading="lazy" onerror="this.remove()"></div>
         <div class="info">
-          <span class="tag">Red velvet</span>
-          <h3>Bolo Árvore de Natal</h3>
-          <p>Red velvet úmido com creme de cream cheese e cobertura em tons de verde que forma uma árvore cheia de detalhes. Um clássico de festa.</p>
+          <span class="tag">cheesckake</span>
+          <h3>cheesckake mirtilo</h3>
+          <p>Uma cheesecake cremosa e delicada, com base crocante de biscoito e cobertura de geleia de frutas vermelhas, decorada com morangos, mirtilos e amoras frescas. Uma combinação perfeita de doçura e leve acidez.</p>
           <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20Natal%20e%20quero%20encomendar%3A%20Bolo%20%C3%81rvore%20de%20Natal" target="_blank" rel="noopener">Encomendar →</a>
         </div>
       </article>
 
       <article class="bolo">
-        <div class="foto"><img src="fotos/bolo3.jpg" alt="Bolo Floresta Nevada" loading="lazy" onerror="this.remove()"></div>
+        <div class="foto"><img src="torta_fria.jpeg" alt="Bolo Floresta Nevada" loading="lazy" onerror="this.remove()"></div>
         <div class="info">
-          <span class="tag">Coco e baunilha</span>
-          <h3>Bolo Floresta Nevada</h3>
-          <p>Massa branca de baunilha com recheio de coco cremoso e cobertura que lembra neve recém-caída, decorada com pinheirinhos.</p>
+          <span class="tag">torta fria </span>
+          <h3>torta fria</h3>
+          <p>Uma opção salgada, leve e saborosa, preparada com camadas cremosas e recheio à sua escolha: frango ou atum. Finalizada com batata palha crocante e uma decoração especial, perfeita para deixar qualquer ocasião ainda mais deliciosa.</p>
           <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20Natal%20e%20quero%20encomendar%3A%20Bolo%20Floresta%20Nevada" target="_blank" rel="noopener">Encomendar →</a>
-        </div>
-      </article>
-
-      <article class="bolo">
-        <div class="foto"><img src="fotos/bolo4.jpg" alt="Naked Cake Vermelho" loading="lazy" onerror="this.remove()"></div>
-        <div class="info">
-          <span class="tag">Frutas vermelhas</span>
-          <h3>Naked Cake Vermelho</h3>
-          <p>Camadas de bolo de baunilha com creme leve, geleia de frutas vermelhas e frutas frescas por cima. Aparência rústica, sabor refinado.</p>
-          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20Natal%20e%20quero%20encomendar%3A%20Naked%20Cake%20Vermelho" target="_blank" rel="noopener">Encomendar →</a>
-        </div>
-      </article>
-
-      <article class="bolo">
-        <div class="foto"><img src="fotos/bolo5.jpg" alt="Bolo Rena de Chocolate" loading="lazy" onerror="this.remove()"></div>
-        <div class="info">
-          <span class="tag">Chocolate intenso</span>
-          <h3>Bolo Rena de Chocolate</h3>
-          <p>Massa de chocolate bem molhadinha com brigadeiro cremoso e cobertura de ganache. A rena decorada deixa o bolo ainda mais divertido.</p>
-          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20Natal%20e%20quero%20encomendar%3A%20Bolo%20Rena%20de%20Chocolate" target="_blank" rel="noopener">Encomendar →</a>
-        </div>
-      </article>
-
-      <article class="bolo">
-        <div class="foto"><img src="fotos/bolo6.jpg" alt="Bolo Pão de Mel Natalino" loading="lazy" onerror="this.remove()"></div>
-        <div class="info">
-          <span class="tag">Mel e especiarias</span>
-          <h3>Bolo Pão de Mel Natalino</h3>
-          <p>Massa especiada com mel, canela e gengibre, recheada com doce de leite e coberta com chocolate. Cheiro de Natal na cozinha.</p>
-          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20Natal%20e%20quero%20encomendar%3A%20Bolo%20P%C3%A3o%20de%20Mel%20Natalino" target="_blank" rel="noopener">Encomendar →</a>
-        </div>
-      </article>
-
-      <article class="bolo">
-        <div class="foto"><img src="fotos/bolo7.jpg" alt="Bolo Estrela Dourada" loading="lazy" onerror="this.remove()"></div>
-        <div class="info">
-          <span class="tag">Leite Ninho</span>
-          <h3>Bolo Estrela Dourada</h3>
-          <p>Massa de leite Ninho com creme aveludado e geleia de damasco, coroado por uma estrela dourada. Delicado e elegante.</p>
-          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20Natal%20e%20quero%20encomendar%3A%20Bolo%20Estrela%20Dourada" target="_blank" rel="noopener">Encomendar →</a>
-        </div>
-      </article>
-
-      <article class="bolo">
-        <div class="foto"><img src="fotos/bolo8.jpg" alt="Bolo Noite Feliz" loading="lazy" onerror="this.remove()"></div>
-        <div class="info">
-          <span class="tag">Nozes e caramelo</span>
-          <h3>Bolo Noite Feliz</h3>
-          <p>Bolo de nozes e frutas secas com toque de canela e calda de caramelo. Sabor de ceia em cada fatia.</p>
-          <a class="encomendar" href="https://wa.me/5549988123415?text=Ol%C3%A1!%20Vi%20o%20card%C3%A1pio%20de%20Natal%20e%20quero%20encomendar%3A%20Bolo%20Noite%20Feliz" target="_blank" rel="noopener">Encomendar →</a>
         </div>
       </article>
 
@@ -365,7 +322,7 @@
   <section class="rifas" id="rifas" aria-labelledby="t-rifas">
     <h2 id="t-rifas">Rifas de Natal</h2>
     <p>Entre no nosso grupo do WhatsApp para participar das rifas e acompanhar os sorteios.</p>
-    <a class="btn btn-ouro" href="https://chat.whatsapp.com/LJlEsFKKV8k53DobsaUcU1?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Entrar no grupo de rifas</a>
+    <a class="btMn btn-ouro" href="https://chat.whatsapp.com/LJlEsFKKV8k53DobsaUcU1?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener">Entrar no grupo de rifas</a>
   </section>
 
 </main>
